@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#15803d"             # fresh green (buttons, totals)
+backgroundColor = "#f5f7f4"          # soft off-white page
+secondaryBackgroundColor = "#eaf1e8" # chat input, code blocks
+textColor = "#16241b"
+borderColor = "#dfe6dc"
+baseRadius = "12px"
+showWidgetBorder = true
+
+[client]
+# Hide most of Streamlit's developer menu for customers
+toolbarMode = "minimal"
+
+[browser]
+# Don't send usage statistics to Streamlit
+gatherUsageStats = false
