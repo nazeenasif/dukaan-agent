@@ -90,6 +90,12 @@ python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
 Evals (`evals/run_evals.py`) judge only database state and tool calls, never reply wording.
 Never weaken or delete an eval case to raise the pass rate; report failures and propose fixes.
 
+## Ownership
+
+© 2026 Nazeen Asif, all rights reserved (see `LICENSE`). Keep the author watermark and footer
+(`dukaan/ui/style.py:watermark/footer`, name in `dukaan/shop.py:AUTHOR_NAME`) on every page,
+and keep the copyright notice at the top and bottom of the README.
+
 ## Conventions
 
 - Money is stored as whole rupees in `INTEGER` columns (no floats).

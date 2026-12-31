@@ -1,5 +1,7 @@
 # 🧺 DukaanAgent
 
+**© 2026 Nazeen Asif. All rights reserved.** See [LICENSE](LICENSE).
+
 An AI order-taking agent for a small grocery shop. Customers chat in plain English
 ("2 kg rice and a dozen eggs") or tap products in the shop grid, and the agent builds the order.
 The safety rules (real prices, customer-only confirmation, owner approval for big orders) are
@@ -178,3 +180,11 @@ tests/                 pytest suite with a fake model
   customer confirms (the amount always taken from the database total).
 - Postgres instead of SQLite, customer phone numbers and addresses, delivery status,
   and per-customer rate limits stored on the server.
+
+## License
+
+**© 2026 Nazeen Asif. All rights reserved.**
+
+This project is shared so it can be viewed and evaluated. It is **not** open source: copying,
+modifying, redistributing or reusing any part of it requires the author's written permission.
+See [LICENSE](LICENSE) for the full terms.

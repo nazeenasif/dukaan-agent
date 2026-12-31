@@ -411,3 +411,25 @@ def test_restock_error_is_shown_in_red(conn, app_env, monkeypatch):
     at.button(key="restock_btn").click().run()
     assert "Could not restock: database busy" in at.error[0].value
     assert not at.success
+
+
+# ---------- author watermark ----------
+
+def test_every_page_shows_the_author_watermark_and_footer(tmp_path, monkeypatch, remove_log_handlers):
+    monkeypatch.setenv("DUKAAN_DB", str(tmp_path / "w.db"))
+    monkeypatch.setenv("DUKAAN_LOG", str(tmp_path / "w.log"))
+    monkeypatch.setattr(customer_module, "make_client", lambda: (FakeClient(), "test-model"))
+    at = AppTest.from_file("../app.py", default_timeout=10)
+    at.run()
+    assert not at.exception, at.exception
+    md = all_markdown(at)
+    assert 'class="dk-watermark"' in md
+    assert "%C2%A9%202026%20Nazeen%20Asif" in md                 # "© 2026 Nazeen Asif" in the pattern
+    assert "© 2026 Nazeen Asif · All rights reserved" in md      # footer
+
+
+def test_watermark_escapes_the_name():
+    from dukaan.ui.style import footer, watermark
+    name = '<script>alert(1)</script>'
+    assert "<script>" not in watermark(name, 2026)
+    assert "<script>" not in footer(name, 2026)

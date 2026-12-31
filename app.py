@@ -13,14 +13,15 @@ from dukaan.chat import LOG_PATH
 from dukaan.db import open_database
 from dukaan.orders import list_orders
 from dukaan.seed import ensure_seeded
-from dukaan.shop import SHOP_NAME
+from dukaan.shop import AUTHOR_NAME, COPYRIGHT_YEAR, SHOP_NAME
 from dukaan.ui.customer import customer_page
 from dukaan.ui.owner import owner_page
-from dukaan.ui.style import CSS
+from dukaan.ui.style import CSS, footer, watermark
 
 st.set_page_config(page_title=f"{SHOP_NAME} · Order groceries", page_icon="🧺", layout="centered")
 
 st.markdown(CSS, unsafe_allow_html=True)   # shared look, see dukaan/ui/style.py
+st.markdown(watermark(AUTHOR_NAME, COPYRIGHT_YEAR), unsafe_allow_html=True)   # © on every page
 
 
 def setup_logging():
@@ -49,3 +50,4 @@ page = st.navigation(
     position="top",
 )
 page.run()
+st.markdown(footer(AUTHOR_NAME, COPYRIGHT_YEAR), unsafe_allow_html=True)

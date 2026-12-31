@@ -5,6 +5,7 @@ before it is put into HTML, so it can't inject markup.
 """
 
 from html import escape
+from urllib.parse import quote
 
 import streamlit as st
 
@@ -117,6 +118,12 @@ CSS = """
 [data-testid="stMetricValue"] { font-size: 1.7rem; font-weight: 800; white-space: nowrap; }
 [data-testid="stMetricValue"] > div { overflow: visible; text-overflow: clip; }
 
+/* ---- Author watermark and footer ---- */
+.dk-watermark { position: fixed; inset: 0; z-index: 999990; pointer-events: none;
+                background-repeat: repeat; user-select: none; }
+.dk-footer { text-align: center; color: var(--dk-muted); font-size: 0.78rem; margin: 2.5rem 0 0.5rem;
+             padding-top: 0.8rem; border-top: 1px solid var(--dk-line); }
+
 /* Comfortable tap targets */
 .stButton button, .stFormSubmitButton button { min-height: 2.6rem; font-weight: 700; }
 </style>
@@ -223,3 +230,27 @@ def stock_bar(stock, scale):
     width = 0 if scale <= 0 else min(100, round(stock * 100 / scale))
     colour = "#dc2626" if stock < 10 else "#f59e0b" if stock < 25 else "#16a34a"
     return f'<div class="dk-bar"><span style="width:{width}%;background:{colour}"></span></div>'
+
+
+def watermark(author, year):
+    """A faint, repeating diagonal "© year author" over the whole page.
+
+    It sits on top of everything (so it shows in screenshots and recordings) but ignores the
+    mouse and keyboard (pointer-events: none), so it never blocks a click or typing.
+    The text is escaped twice: HTML-escaped for the SVG, then URL-encoded for the CSS url().
+    """
+    text = esc(f"© {year} {author}")
+    svg = (
+        "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='190'>"
+        "<text x='50%' y='50%' text-anchor='middle' dominant-baseline='middle' "
+        "transform='rotate(-28 150 95)' font-family='sans-serif' font-size='15' font-weight='700' "
+        f"fill='rgb(22,36,27)' fill-opacity='0.07'>{text}</text></svg>"
+    )
+    image = f'url("data:image/svg+xml;utf8,{quote(svg)}")'   # quote() leaves no " to break out
+    return (f"<style>.dk-watermark {{ background-image: {image}; }}</style>"
+            '<div class="dk-watermark" aria-hidden="true"></div>')
+
+
+def footer(author, year):
+    return (f'<div class="dk-footer">© {year} {esc(author)} · All rights reserved · '
+            f'Designed and built by {esc(author)}</div>')
